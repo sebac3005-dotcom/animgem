@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnimGen — Générateur de vidéos gratuites</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <img src="/static/logo.svg" alt="Logo AnimGen" class="logo">
+  <h1>AnimGen</h1>
+  <p>Générateur d'animations vidéo — 100 % gratuit, 100 % local, sans compte ni limite</p>
+</header>
+
+<main>
+  <section class="panel controls">
+    <h2>Réglages</h2>
+
+    <div class="group">
+      <label>Style d'animation</label>
+      <div id="presets" class="chips"></div>
+    </div>
+
+    <div class="group">
+      <label>Palette de couleurs</label>
+      <div id="palettes" class="chips"></div>
+    </div>
+
+    <div class="group row">
+      <div>
+        <label for="resolution">Résolution</label>
+        <select id="resolution"></select>
+      </div>
+      <div>
+        <label for="fps">Images/s</label>
+        <select id="fps">
+          <option value="24">24</option>
+          <option value="30" selected>30</option>
+          <option value="60">60</option>
+        </select>
+      </div>
+      <div>
+        <label for="duration">Durée : <span id="durationValue">8 s</span></label>
+        <input type="range" id="duration" min="2" max="30" step="1" value="8">
+      </div>
+    </div>
+
+    <div class="group row">
+      <div>
+        <label for="music">Musique d'ambiance</label>
+        <select id="music" style="margin-bottom:8px"></select>
+        <div id="uploadRow" class="upload-row hidden">
+          <input type="file" id="musicFile" accept=".mp3,.wav,.ogg,.m4a,.flac,.aac,.opus">
+          <div id="uploadStatus" class="hint" style="margin-top:4px"></div>
+        </div>
+      </div>
+      <div>
+        <label for="format">Format d'export</label>
+        <select id="format">
+          <option value="mp4" selected>MP4 (avec son)</option>
+          <option value="gif">GIF animé (sans son)</option>
+        </select>
+      </div>
+      <div>
+        <label for="speed">Vitesse : <span id="speedValue">1.0×</span></label>
+        <input type="range" id="speed" min="0.2" max="3" step="0.1" value="1">
+      </div>
+      <div>
+        <label for="seed">Graine (aléatoire)</label>
+        <div class="seed-row">
+          <input type="number" id="seed" value="42" min="0" max="999999">
+          <button id="randomSeed" class="ghost" title="Graine aléatoire">🎲</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <label>Texte animé (optionnel)</label>
+      <input type="text" id="text" maxlength="80" placeholder="Votre titre ici…" style="margin-bottom:8px">
+      <div class="row">
+        <div>
+          <label for="textPosition" class="sub">Position</label>
+          <select id="textPosition">
+            <option value="bas" selected>Bas</option>
+            <option value="centre">Centre</option>
+            <option value="haut">Haut</option>
+          </select>
+        </div>
+        <div>
+          <label for="textAnimation" class="sub">Animation</label>
+          <select id="textAnimation">
+            <option value="fade" selected>Fondu</option>
+            <option value="slide">Glissé</option>
+            <option value="pulse">Pulsation</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="group row">
+      <div>
+        <label for="transition">Transition</label>
+        <select id="transition">
+          <option value="aucune" selected>Aucune</option>
+          <option value="fondu">Fondu enchaîné</option>
+        </select>
+      </div>
+      <div>
+        <label for="presetEnd">Style d'arrivée</label>
+        <select id="presetEnd" disabled></select>
+      </div>
+    </div>
+
+    <div class="group">
+      <label class="check"><input type="checkbox" id="fades"> Fondu noir au début et à la fin</label>
+    </div>
+
+    <button id="generate" class="primary">🎬 Générer la vidéo MP4</button>
+    <div id="progressBar" class="progress hidden"><div id="progressFill"></div></div>
+    <div id="status" class="status"></div>
+  </section>
+
+  <section class="panel preview">
+    <h2>Aperçu en direct</h2>
+    <div class="preview-box">
+      <img id="preview" alt="Aperçu de l'animation" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+      <div id="previewLoading" class="preview-loading hidden">⏳ Aperçu…</div>
+    </div>
+    <p class="hint">L'aperçu se met à jour automatiquement quand vous changez les réglages.</p>
+  </section>
+</main>
+
+<section class="panel result hidden" id="resultPanel">
+  <h2>✅ Votre vidéo est prête</h2>
+  <video id="resultVideo" controls loop></video>
+  <div class="result-actions">
+    <a id="downloadLink" class="primary" href="#">⬇️ Télécharger le MP4</a>
+    <span id="resultInfo" class="hint"></span>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>📚 Vidéos générées</h2>
+  <ul id="videoList" class="video-list"></ul>
+  <p id="emptyList" class="hint">Aucune vidéo pour le moment. Générez la première !</p>
+</section>
+
+<footer>Génération locale — aucune donnée n'est envoyée sur Internet.</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
